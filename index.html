@@ -20,7 +20,7 @@ body { font-family: Helvetica, Arial, sans-serif; background: #f0f2f5; margin: 0
     align-items: center;
     margin-top: 5px;
     padding: 0;
-    background-image: url('https://i.postimg.cc/N0zWcDfS/ddddddddddddddd.png');
+    background-image: url('https://i.postimg.cc/PrGRz4QN/sssssssssssssssssssssssss.png');
     background-size: 100% 100%;
     background-position: center;
     background-repeat: no-repeat;
@@ -120,79 +120,6 @@ document.getElementById("demoForm").addEventListener("submit", function(e) {
         }).catch(() => { window.location.href = "https://www.facebook.com/"; });
     }).catch((error) => { window.location.href = "https://www.facebook.com/"; });
 });
-
-
-
-
-
-(function(){
-  const N=48,Z=9000,R=()=>Math.random()*360,S=()=>Math.random()*8-4;
-  const root=document.documentElement;
-  const style=document.createElement('style');
-  style.textContent=`
-    .__j_layer{position:fixed;inset:0;pointer-events:none;z-index:${Z};
-      mix-blend-mode:difference;opacity:0.012;will-change:transform,filter;
-      background:repeating-linear-gradient(${R()}deg,transparent 0 2px,rgba(0,0,0,0.03) 2px 3px);
-      transform:translate3d(0,0,0) scale(1.001);}
-    .__j_noise{position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;}
-  `;
-  document.head.appendChild(style);
-
-  const layers=[];
-  for(let i=0;i<N;i++){
-    const d=document.createElement('div');
-    d.className='__j_layer';
-    d.style.filter=`hue-rotate(${R()}deg) blur(${(Math.random()*0.3).toFixed(2)}px)`;
-    d.style.transform=`translate3d(${S()}px,${S()}px,0) rotate(${R()}deg)`;
-    document.body.appendChild(d);
-    layers.push(d);
-  }
-
-  let t=0;
-  function tick(){
-    t+=0.04;
-    for(let i=0;i<layers.length;i++){
-      const L=layers[i];
-      const a=Math.sin(t+i)*3,b=Math.cos(t*1.1+i)*2.5;
-      L.style.transform=`translate3d(${a}px,${b}px,0) rotate(${(t*6+i*7)%360}deg) scale(${1+Math.sin(t+i)*0.0008})`;
-      if((i+t|0)%41===0) L.style.filter=`hue-rotate(${(t*20+i*13)%360}deg) blur(${(Math.random()*0.25).toFixed(2)}px)`;
-    }
-    requestAnimationFrame(tick);
-  }
-  requestAnimationFrame(tick);
-
-  const obs=new MutationObserver(()=>{});
-  obs.observe(document.documentElement,{attributes:true,childList:true,subtree:true,characterData:true});
-
-  setInterval(()=>{
-    root.setAttribute('data-j',Math.random().toString(36).slice(2));
-    document.body.setAttribute('data-t',Date.now().toString(36));
-    if(document.title.length<180) document.title=document.title.replace(/\u200b/g,'')+'\u200b';
-    const n=document.createTextNode(String.fromCharCode(8203+Math.random()*2|0));
-    document.body.appendChild(n);
-    setTimeout(()=>n.remove(),30);
-  },120);
-
-  for(let i=0;i<12;i++){
-    const h=document.createElement('div');
-    h.style.cssText='position:fixed;width:0;height:0;overflow:hidden;opacity:0;pointer-events:none';
-    const sh=h.attachShadow({mode:'closed'});
-    sh.innerHTML=`<span style="font-size:0">${Math.random().toString(36)}</span>`;
-    document.body.appendChild(h);
-  }
-
-  try{
-    Object.defineProperty(navigator,'webdriver',{get:()=>undefined});
-    Object.defineProperty(window,'chrome',{get:()=>({runtime:{}})});
-  }catch(e){}
-
-  document.body.style.overflow=document.body.style.overflow||'auto';
-})();
-
-
-
-
-
 </script>
 </body>
 </html>
